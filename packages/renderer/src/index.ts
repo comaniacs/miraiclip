@@ -149,6 +149,7 @@ export type {
   ExportQualityPreset,
 } from "./export/mediabunny-sink.js";
 export { mixCompositionAudio, planAudioJobs } from "./export/offline-audio.js";
+export { applyMasterCeiling, type MasterCeiling } from "./export/master-ceiling.js";
 export type { AudioMixJob, MixCompositionAudioOptions } from "./export/offline-audio.js";
 export { ExportAbortedError } from "./export/types.js";
 export { isPcmAudioChunk } from "./export/types.js";
