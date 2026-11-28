@@ -1,5 +1,12 @@
 # @miraiclip/react
 
+## 0.4.3
+
+### Patch Changes
+
+- Updated dependencies [89e0ddc]
+  - @miraiclip/renderer@0.21.0
+
 ## 0.4.2
 
 ### Patch Changes
