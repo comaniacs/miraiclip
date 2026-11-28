@@ -7,6 +7,7 @@ import { toSourceUs, type AudioClip, type ProjectDocument, type VideoClip } from
 import type { Us } from "../media/types.js";
 import { gainFor, hasGainEnvelope, isAudible, mapChunkToTimeline, volumeAutomation } from "../audio/mapping.js";
 import type { AudioSourceFactory } from "../audio/types.js";
+import { applyMasterCeiling, type MasterCeiling } from "./master-ceiling.js";
 import { ExportAbortedError, type ExportRange, type MixAudioContext } from "./types.js";
 
 export interface AudioMixJob {
@@ -63,6 +64,11 @@ export interface MixCompositionAudioOptions extends MixAudioContext {
    * stretch must still occupy its samples.
    */
   silenceIfEmpty?: boolean;
+  /**
+   * The master ceiling on the summed mix (a soft knee from −3 to −1 dBFS by default), so
+   * overlapping clips can't clip the file. `false` leaves the sum as it is.
+   */
+  ceiling?: MasterCeiling | false;
 }
 
 /**
@@ -158,5 +164,9 @@ export async function mixCompositionAudio(
   );
   if (!contributed) return options.silenceIfEmpty ? silence() : null;
 
-  return context.startRendering();
+  const mixed = await context.startRendering();
+  if (options.ceiling !== false)
+    for (let c = 0; c < mixed.numberOfChannels; c++)
+      applyMasterCeiling(mixed.getChannelData(c), options.ceiling ?? {});
+  return mixed;
 }
