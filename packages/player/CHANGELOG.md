@@ -1,5 +1,12 @@
 # @miraiclip/player
 
+## 0.1.13
+
+### Patch Changes
+
+- Updated dependencies [89e0ddc]
+  - @miraiclip/renderer@0.21.0
+
 ## 0.1.12
 
 ### Patch Changes
